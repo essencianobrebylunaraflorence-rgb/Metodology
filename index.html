@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologia Lunara | Lunara Florence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-fosco: #d7ccc8;
+            --branco-leitoso: #f5f5f7;
+            --prateado: #e2e8f0;
+            --nude: #fdf5f2;
+            --vidrado: rgba(255, 255, 255, 0.4);
+            --text-main: #2c2c2c;
+            --gold-soft: #c5a059;
+        }
+
+        * {
+            font-family: 'Noto Sans', sans-serif;
+            font-style: normal !important;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f5f7 0%, #d7ccc8 30%, #fdf5f2 100%);
+            color: var(--text-main);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .crystal-glass {
+            background: var(--vidrado);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        .hero-title {
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 200;
+            line-height: 1.2;
+        }
+
+        .body-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .btn-luxury {
+            background: white;
+            border: 1px solid var(--prateado);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .btn-luxury:hover {
+            background: var(--text-main);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito Pulsar Premium */
+        .pulse-premium {
+            animation: pulse-gold 3s infinite;
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.2); }
+            70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Grid de Comparação */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background-color: var(--prateado);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .comparison-cell {
+            background: white;
+            padding: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Sistema de Modais */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            max-width: 850px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            padding: 4rem 3rem;
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            font-weight: 200;
+            cursor: pointer;
+            color: #ccc;
+        }
+
+        .close-modal:hover { color: black; }
+
+        .step-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.4em;
+            color: var(--gold-soft);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Hub Cards e Exemplos */
+        .hub-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--gold-soft);
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .feature-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--gold-soft);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative">
+        <div class="reveal">
+            <span class="text-[10px] tracking-[0.5em] mb-6 block text-gray-400 uppercase">Lunara Florence</span>
+            <h1 class="hero-title text-3xl md:text-5xl mb-8 max-w-4xl mx-auto">
+                A Arte da Estratégia Humana: <br>
+                <span class="font-light">O Rigor que Antecede a Colheita</span>
+            </h1>
+            <div class="w-16 h-[1px] bg-gray-300 mx-auto mb-10"></div>
+            <p class="max-w-2xl body-text mx-auto text-gray-500 mb-12">
+                Uma metodologia autoral desenhada para empreendedores que buscam clareza imediata e transformação real, eliminando a burocracia do modelo tradicional.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#metodologia" class="btn-luxury px-12 py-4 inline-block">Explorar Metodologia</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lunara vs Tradicional -->
+    <section id="metodologia" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="hero-title text-2xl mb-4">A Dualidade Estratégica</h2>
+            <p class="body-text text-gray-500">Por que a Metodologia Lunara responde onde o convencional falha.</p>
+        </div>
+        <div class="comparison-grid reveal shadow-xl">
+            <div class="comparison-cell bg-gray-50/50">
+                <h3 class="uppercase tracking-widest text-xs font-medium mb-10 text-gray-400">Consultoria Tradicional</h3>
+                <ul class="space-y-8">
+                    <li>
+                        <h4 class="font-medium text-sm uppercase mb-2">Processos Lentos</h4>
+                        <p class="body-text text-sm">Baseada em diagnósticos longos e relatórios extensos que levam semanas.</p>
+                    </li>
+                    <li>
+                        <h4 class="font-medium text-sm uppercase mb-2">Modelo Genérico</h4>
+                        <p class="body-text text-sm">Utiliza frameworks padronizados que ignoram o contexto humano individual.</p>
+                    </li>
+                    <li>
+                        <h4 class="font-medium text-sm uppercase mb-2">Foco Técnico</h4>
+                        <p class="body-text text-sm">Prioriza métricas frias e uma distância formal despersonalizada.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="comparison-cell">
+                <h3 class="uppercase tracking-widest text-xs font-medium mb-10 text-gold-soft">Metodologia Lunara</h3>
+                <ul class="space-y-8">
+                    <li>
+                        <h4 class="font-medium text-sm uppercase mb-2 text-gold-soft">Transformação Imediata</h4>
+                        <p class="body-text text-sm">Clareza e direção já na primeira sessão. Intervenções rápidas e focadas.</p>
+                    </li>
+                    <li>
+                        <h4 class="font-medium text-sm uppercase mb-2 text-gold-soft">Processo Autoral & Humano</h4>
+                        <p class="body-text text-sm">Criada a partir da experiência real, adaptando-se à identidade da empreendedora.</p>
+                    </li>
+                    <li>
+                        <h4 class="font-medium text-sm uppercase mb-2 text-gold-soft">Estratégia + Mentalidade</h4>
+                        <p class="body-text text-sm">Trabalha a causa (vivência e bloqueios) para resolver o sintoma estratégico.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares Didáticos -->
+    <section class="py-24 bg-white/40 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="hero-title text-2xl text-center mb-16 reveal">A Didática da Velocidade</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                <div class="border-b border-gray-100 p-6 reveal">
+                    <span class="text-xs text-gray-300 font-light">01</span>
+                    <h4 class="font-medium uppercase text-sm mt-2 mb-3">Nível da Vivência</h4>
+                    <p class="body-text text-sm text-gray-600">Atuamos no ponto de decisão. Se resolves a causa emocional, o negócio avança organicamente.</p>
+                </div>
+                <div class="border-b border-gray-100 p-6 reveal">
+                    <span class="text-xs text-gray-300 font-light">02</span>
+                    <h4 class="font-medium uppercase text-sm mt-2 mb-3">Abandono da Burocracia</h4>
+                    <p class="body-text text-sm text-gray-600">Eliminamos as etapas lentas. Foco no que é aplicável agora para o pequeno empreendedor.</p>
+                </div>
+                <div class="border-b border-gray-100 p-6 reveal">
+                    <span class="text-xs text-gray-300 font-light">03</span>
+                    <h4 class="font-medium uppercase text-sm mt-2 mb-3">Ações, não Documentos</h4>
+                    <p class="body-text text-sm text-gray-600">Entregamos mensagens prontas e decisões estratégicas, não apenas relatórios teóricos.</p>
+                </div>
+                <div class="border-b border-gray-100 p-6 reveal">
+                    <span class="text-xs text-gray-300 font-light">04</span>
+                    <h4 class="font-medium uppercase text-sm mt-2 mb-3">Adaptação Contínua</h4>
+                    <p class="body-text text-sm text-gray-600">O mercado digital muda rápido. A nossa estratégia ajusta-se semanalmente ao contexto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cenários de Transformação -->
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="hero-title text-3xl mb-4">Cenários de Transformação</h2>
+            <p class="body-text text-gray-500 max-w-2xl mx-auto">Como a Metodologia Lunara atua em situações reais do dia a dia empreendedor.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+            <div class="hub-card" onclick="openModal('modalExemplo1')">
+                <span class="step-tag">Cenário 01</span>
+                <h4 class="hero-title text-lg mb-4">Confusão sobre o Negócio</h4>
+                <p class="text-xs text-gray-500 mb-6 italic">“Eu tenho um negócio, mas não sei explicar bem o que faço. Sinto que a minha comunicação não me representa.”</p>
+                <span class="text-[10px] uppercase tracking-widest text-gold-soft">Ver Solução Lunara +</span>
+            </div>
+            <div class="hub-card" onclick="openModal('modalExemplo2')">
+                <span class="step-tag">Cenário 02</span>
+                <h4 class="hero-title text-lg mb-4">Reposicionamento de Marca</h4>
+                <p class="text-xs text-gray-500 mb-6 italic">“Quero elevar o meu posicionamento, mas não sei como me diferenciar no mercado.”</p>
+                <span class="text-[10px] uppercase tracking-widest text-gold-soft">Ver Solução Lunara +</span>
+            </div>
+            <div class="hub-card" onclick="openModal('modalExemplo3')">
+                <span class="step-tag">Cenário 03</span>
+                <h4 class="hero-title text-lg mb-4">Dificuldade em Comunicar</h4>
+                <p class="text-xs text-gray-500 mb-6 italic">“Eu sei o que faço, mas não consigo explicar por palavras. Sinto que as sensações se perdem.”</p>
+                <span class="text-[10px] uppercase tracking-widest text-gold-soft">Ver Solução Lunara +</span>
+            </div>
+            <div class="hub-card" onclick="openModal('modalExemplo4')">
+                <span class="step-tag">Cenário 04</span>
+                <h4 class="hero-title text-lg mb-4">Identidade sem Base</h4>
+                <p class="text-xs text-gray-500 mb-6 italic">“Quero criar um logotipo e um site, mas sinto que não tenho uma fundação estratégica.”</p>
+                <span class="text-[10px] uppercase tracking-widest text-gold-soft">Ver Solução Lunara +</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais e Expectativas -->
+    <section class="py-24 bg-white/40">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div class="reveal">
+                <span class="step-tag">Alinhamento</span>
+                <h3 class="hero-title text-2xl mb-8">Até que ponto contar comigo</h3>
+                <div class="space-y-12">
+                    <div>
+                        <h4 class="font-medium text-xs uppercase text-gold-soft mb-6">Podes contar com:</h4>
+                        <ul class="feature-list space-y-4">
+                            <li><b>Clareza profunda:</b> Revelamos o que não consegues ver sozinho.</li>
+                            <li><b>Estrutura identitária:</b> Organizamos o que está disperso no teu projeto.</li>
+                            <li><b>Narrativa e comunicação:</b> Damos palavras exatas ao que sentes.</li>
+                            <li><b>Posicionamento:</b> Elevamos a marca para um nível autoral.</li>
+                            <li><b>Direção estratégica:</b> Guiamos decisões inteligentes e coerentes.</li>
+                            <li><b>Acompanhamento emocional:</b> Alinhamento entre o criador e a marca.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <span class="step-tag">Exclusividade</span>
+                <h3 class="hero-title text-2xl mb-8">O Diferencial Lunara Florence</h3>
+                <div class="space-y-8">
+                    <div class="p-8 crystal-glass rounded-3xl">
+                        <h4 class="font-medium text-sm uppercase mb-2">Alma e Estratégia</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">Integração entre identidade, psicologia e estratégia. Lemos o criador, não apenas o negócio.</p>
+                    </div>
+                    <div class="p-8 crystal-glass rounded-3xl">
+                        <h4 class="font-medium text-sm uppercase mb-2">Escrita Transformadora</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">Transformamos essência e sensações em estrutura, clareza e posicionamento aplicável.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Promessa de Entrega e CTA Final -->
+    <section class="py-24 px-6 text-center bg-white/60">
+        <div class="reveal max-w-4xl mx-auto">
+            <h2 class="hero-title text-xl md:text-2xl mb-6">Velocidade & Precisão</h2>
+            <p class="body-text text-gray-600 mb-12">
+                Levamos até <strong>24h úteis</strong> para entregar o mapa estratégico do sucesso da sua marca. <br>
+                A clareza que o seu negócio precisa, no tempo que a sua urgência exige.
+            </p>
+            <button onclick="openWhatsAppModal()" class="btn-luxury pulse-premium px-16 py-5 rounded-full font-medium text-black">
+                Fale Comigo
+            </button>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="py-20 px-6 text-center bg-white border-t border-gray-100">
+        <div class="reveal">
+            <h3 class="hero-title text-lg mb-6">Lunara Florence</h3>
+            <p class="text-xs text-gray-400 uppercase tracking-widest mb-10">Estratégia · Humanismo · Rigor</p>
+            <div class="flex justify-center items-center gap-8 mb-12">
+                <a href="https://instagram.com/lunaraflorenceoficial" target="_blank" class="text-gray-400 hover:text-black transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.058-1.69-.072-4.949-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <button onclick="openWhatsAppModal()" class="text-gray-400 hover:text-black transition-colors duration-300 outline-none">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </button>
+            </div>
+            <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em]">©️ Lunara Florence</p>
+        </div>
+    </footer>
+
+    <!-- MODAL WHATSAPP PREMIUM -->
+    <div id="modalWhatsappPremium" class="modal-overlay items-center justify-center p-6" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-container text-center py-16">
+            <span class="close-modal" onclick="closeModal('modalWhatsappPremium')">&times;</span>
+            <span class="step-tag">Mensagem de Cortesia</span>
+            <h3 class="hero-title text-xl mb-8">Obrigada pela sua Visita</h3>
+            <p class="body-text text-sm text-gray-600 mb-10 max-w-lg mx-auto leading-relaxed">
+                Este agradecimento é uma cortesia da marca Lunara Florence. <br><br>
+                Para prosseguir, pedimos que ao entrar no WhatsApp, <strong>elimine a nota de agradecimento inicial</strong> e envie apenas a mensagem solicitando as informações que pretende.
+            </p>
+            <button onclick="sendWhatsAppMessage()" class="btn-luxury px-12 py-4">Continuar para WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- MODAIS DE EXEMPLOS PRÁTICOS -->
+    <div id="modalExemplo1" class="modal-overlay items-center justify-center p-6" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-container"><span class="close-modal" onclick="closeModal('modalExemplo1')">&times;</span>
+            <span class="step-tag">Caso 01</span>
+            <h3 class="hero-title text-xl mb-8">Confusão sobre o negócio</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Focamos na leitura profunda para identificar incoerências entre o que sente e o que comunica, entregando um diagnóstico que revela o seu verdadeiro perfil de especialista.</p>
+        </div>
+    </div>
+    <div id="modalExemplo2" class="modal-overlay items-center justify-center p-6" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-container"><span class="close-modal" onclick="closeModal('modalExemplo2')">&times;</span>
+            <span class="step-tag">Caso 02</span>
+            <h3 class="hero-title text-xl mb-8">Reposicionamento</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Criação de uma narrativa de autoridade que justifica a elevação de valor e torna a marca impossível de replicar.</p>
+        </div>
+    </div>
+    <div id="modalExemplo3" class="modal-overlay items-center justify-center p-6" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-container"><span class="close-modal" onclick="closeModal('modalExemplo3')">&times;</span>
+            <span class="step-tag">Caso 03</span>
+            <h3 class="hero-title text-xl mb-8">Dificuldade de Expressão</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Transformamos sensações e ideias dispersas em mensagens fortes, dando-lhe finalmente o "o quê", o "como" e o "porquê" dizer.</p>
+        </div>
+    </div>
+    <div id="modalExemplo4" class="modal-overlay items-center justify-center p-6" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-container"><span class="close-modal" onclick="closeModal('modalExemplo4')">&times;</span>
+            <span class="step-tag">Caso 04</span>
+            <h3 class="hero-title text-xl mb-8">Identidade sem Base</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Construímos a fundação estratégica indispensável para que o seu logotipo e site não sejam apenas superficiais, mas sim reflexos da sua essência.</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOuterClick(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
+            }
+        }
+
+        function openWhatsAppModal() {
+            openModal('modalWhatsappPremium');
+        }
+
+        function sendWhatsAppMessage() {
+            const thankYouPart = "Obrigada pela cortesia Lunara Florence. [ELIMINE ESTA PARTE PARA ENVIAR]";
+            const mainMessage = "Olá Lunara, gostaria de solicitar informações sobre a Consultoria Estratégica Escrita para o meu negócio.";
+            const fullMsg = encodeURIComponent(thankYouPart + " " + mainMessage);
+            window.open(`https://wa.me/351934344924?text=${fullMsg}`, '_blank');
+            closeModal('modalWhatsappPremium');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+
